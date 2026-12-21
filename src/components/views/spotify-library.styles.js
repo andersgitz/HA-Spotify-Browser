@@ -68,7 +68,7 @@ export const libraryStyles = css`
 
     /* ================= DESKTOP ================= */
     @media (min-width: 769px) {
-        .l-top { display: none; }
+        .l-top { display: flex; padding-top: 12px; }
         .pill-create { display: inline-flex; }
         /* Constrain the single-column list to a comfortable centered width so the
            rows don't stretch the full width of the modal with empty space. */
