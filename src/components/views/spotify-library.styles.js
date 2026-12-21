@@ -29,6 +29,18 @@ export const libraryStyles = css`
     }
     @media (hover: hover) { .l-icon-btn:hover { color: var(--spf-text-sub); } }
 
+
+    .podcast-shortcut {
+        display: flex; align-items: center; gap: 12px;
+        width: calc(100% - 24px); margin: 12px 12px 8px;
+        padding: 12px 14px; border: 0; border-radius: 8px;
+        background: #242424; color: var(--spf-text-main);
+        font: inherit; font-size: 13px; font-weight: 700;
+        text-align: left; cursor: pointer;
+    }
+    .podcast-shortcut svg { flex: 0 0 auto; color: var(--spf-text-sub); }
+    .podcast-shortcut:hover { background: #2e2e2e; }
+
     .body { padding-bottom: 120px; }
 
     /* ---- Rows (renderListRow) ---- */
