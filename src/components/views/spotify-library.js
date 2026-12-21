@@ -14,9 +14,9 @@ import {
 // Filter pills. `null` = the default "Recents" view; the rest map to a saved /
 // followed bucket. The integration has no podcast/show support, so no Podcasts.
 const FILTERS = [
-    { type: 'playlist', label: 'Playlists' },
-    { type: 'album', label: 'Albums' },
-    { type: 'artist', label: 'Artists' },
+    { type: 'playlist', label: 'Playlister' },
+    { type: 'album', label: 'Album' },
+    { type: 'artist', label: 'Kunstnere' },
 ];
 
 const PAGE_SIZE = 50;
@@ -421,11 +421,11 @@ class SpotifyLibrary extends LitElement {
         return html`
             <div class="l-scroll">
                 <div class="l-top">
-                    <div class="l-title">Your Library</div>
+                    <div class="l-title">Dit bibliotek</div>
                     <button class="l-icon-btn" @click=${this._openSearch} aria-label="Search">
                         ${searchIcon(24)}
                     </button>
-                    <button class="l-icon-btn" @click=${this._createPlaylist} aria-label="Create playlist" title="Create playlist">
+                    <button class="l-icon-btn" @click=${this._createPlaylist} aria-label="Create playlist" title="Opret playliste">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
                     </button>
                 </div>
@@ -434,7 +434,7 @@ class SpotifyLibrary extends LitElement {
                     ${FILTERS.map(f => html`
                         <button class="pill ${this._filter === f.type ? 'active' : ''}"
                                 @click=${() => this._setFilter(this._filter === f.type ? null : f.type)}>${f.label}</button>`)}
-                    <button class="pill pill-create" @click=${this._createPlaylist} title="Create playlist">+ New</button>
+                    <button class="pill pill-create" @click=${this._createPlaylist} title="Opret playliste">+ New</button>
                     ${this._filter ? html`
                         <button class="pill pill-sort" @click=${this._toggleSort} title="Change sort order">
                             ${sortIcon}
@@ -483,7 +483,7 @@ class SpotifyLibrary extends LitElement {
             <div class="row" @click=${this._navigateLiked}>
                 <div class="art liked">${heartIcon(true)}</div>
                 <div class="info">
-                    <div class="name">Liked Songs</div>
+                    <div class="name">Sange, du synes godt om</div>
                     <div class="sub">
                         <svg class="pin" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>
                         Playlist
