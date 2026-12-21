@@ -301,7 +301,7 @@ export const shellStyles = css`
             height: 92px;
             z-index: 100010;
             background: var(--spf-bg);
-            border-top: 1px solid #282828;
+            border-top: 1px solid var(--spf-border);
         }
     }
 
