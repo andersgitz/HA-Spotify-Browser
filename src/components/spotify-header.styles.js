@@ -13,7 +13,7 @@ export const headerStyles = css`
 
 
     @media (min-width: 769px) {
-        .header { background: #000 !important; padding-left: 24px; padding-right: 24px; }
+        .header { background: var(--spf-bg) !important; padding-left: 24px; padding-right: 24px; }
         .search-container.active {
             position: absolute;
             left: 50%;
