@@ -889,7 +889,7 @@ class SpotifyBrowserApp extends LitElement {
 
         return html`
             ${this._inline ? '' : html`<div class="backdrop ${this._entered ? 'open' : ''}" @click=${() => this._animateClose()}></div>`}
-            <div class="browser-wrapper ${this._entered ? 'open' : ''} ${this._queueVisible ? 'queue-open' : ''} ${this._inline ? 'inline no-blur' : `anim-${this.config.appearance.animations.browser_open}`} ${!this._inline && !this.config.appearance.animations.blur ? 'no-blur' : ''}"
+            <div class="browser-wrapper ${this._entered ? 'open' : ''} ${this._isDesktop ? 'desktop-dashboard' : ''} ${this._queueVisible ? 'queue-open' : ''} ${this._inline ? 'inline no-blur' : `anim-${this.config.appearance.animations.browser_open}`} ${!this._inline && !this.config.appearance.animations.blur ? 'no-blur' : ''}"
                 style="${desktopWrapperStyle}"
                 @show-toast=${this._handleShowToast}
                 @show-alert=${this._handleShowAlert}
@@ -932,13 +932,18 @@ class SpotifyBrowserApp extends LitElement {
                 </spotify-header>
                 `}
 
+                ${this._isDesktop ? html`
+                <aside class="desktop-library">
+                    <spotify-library .hass=${this.hass} .api=${this.api} .config=${this.config} .pinned=${this.pinnedManager}
+                        @navigate=${this._handleNavigate}></spotify-library>
+                </aside>` : ''}
                 <div class="page-container ${this.router?.isHeroPage(this._currentPageId) ? 'has-hero' : ''}">
                 </div>
 
                 <spotify-sidebar-player
                     .api=${this.api}
                     .config=${this.config}
-                    .visible=${this._queueVisible}
+                    .visible=${this._isDesktop || this._queueVisible}
                     .deviceManager=${this.deviceManager}
                     .playerController=${this.playerController}
                     @navigate=${this._handleNavigate}
@@ -1037,7 +1042,7 @@ class SpotifyBrowserApp extends LitElement {
                 <spotify-mini-player
                     .playerController=${this.playerController}
                     .config=${this.config}
-                    .active=${this._isOpen && !this._isDesktop}
+                    .active=${this._isOpen}
                     @open-now-playing=${() => { this._nowPlayingVisible = true; }}
                     @open-devices=${() => this._openConnectPanel()}
                 ></spotify-mini-player>
