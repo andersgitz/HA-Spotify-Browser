@@ -242,13 +242,19 @@ export class SpotifyMiniPlayer extends LitElement {
         const stateObj = pc.playbackStateObj() || pc.hass?.states?.[this.config?.entity];
         if (!stateObj) return;
 
-        const progressBar = this.shadowRoot?.getElementById('mini-player-progress-bar');
+        const progressBar = this.shadowRoot?.getElementById('mini-player-progress-bar')
+            || this.shadowRoot?.getElementById('desktop-player-progress-fill');
         if (!progressBar) return;
 
         // Same computation as the sidebar and the full-screen view.
         const { position, duration } = playbackProgress(stateObj, state?.track);
         const percent = duration ? (position / duration) * 100 : 0;
         progressBar.style.width = `${percent}%`;
+        const elapsed = this.shadowRoot?.getElementById('desktop-player-elapsed');
+        const total = this.shadowRoot?.getElementById('desktop-player-total');
+        const fmt = (n) => { const v = Math.max(0, Math.floor(n || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
+        if (elapsed) elapsed.textContent = fmt(position);
+        if (total) total.textContent = fmt(duration);
     }
 
     /* --- User intent --- */
@@ -309,7 +315,7 @@ export class SpotifyMiniPlayer extends LitElement {
                             <button class="main-play" aria-label="${state.isPlaying ? 'Pause' : 'Afspil'}" @click=${this._onPlayPause}>${playPauseIcon(state.isPlaying, true)}</button>
                             <button aria-label="Næste" @click=${() => this.playerController?.skipNext?.()}>${nextIcon}</button>
                         </div>
-                        <div class="desktop-progress"><span>${fmt(progress.position)}</span><div class="desktop-progress-track"><div class="desktop-progress-fill" style="width:${percent}%"></div></div><span>${fmt(progress.duration)}</span></div>
+                        <div class="desktop-progress"><span id="desktop-player-elapsed">${fmt(progress.position)}</span><div class="desktop-progress-track"><div id="desktop-player-progress-fill" class="desktop-progress-fill" style="width:${percent}%"></div></div><span id="desktop-player-total">${fmt(progress.duration)}</span></div>
                     </div>
                     <div class="desktop-extra">
                         <button aria-label="Afspilningskø" @click=${() => this._emit('open-queue')}>${castIcon}</button>
