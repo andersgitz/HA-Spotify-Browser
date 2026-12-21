@@ -91,7 +91,7 @@ export class Router extends EventTarget {
                 // navigation with a query (header search from another page)
                 // must apply it, or the previous results are shown (#23).
                 if (data?.query && typeof newPage.search === 'function') newPage.search(data.query);
-            } else if (pageId.startsWith('artist:') || pageId.startsWith('album:') || pageId.startsWith('playlist:')) {
+            } else if (pageId.startsWith('artist:') || pageId.startsWith('album:') || pageId.startsWith('playlist:') || pageId.startsWith('show:')) {
                 // (A cached page's pageId is the key it is cached under.)
                 if (data && newPage.data !== data) newPage.data = data;
             }
@@ -322,6 +322,7 @@ export class Router extends EventTarget {
         return pageId === 'likedsongs' ||
             pageId.startsWith('artist:') ||
             pageId.startsWith('album:') ||
-            pageId.startsWith('playlist:');
+            pageId.startsWith('playlist:') ||
+            pageId.startsWith('show:');
     }
 }
