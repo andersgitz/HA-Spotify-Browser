@@ -132,7 +132,7 @@ class SpotifyHeader extends LitElement {
                     <button
                         class="header-avatar ${this.avatarSwitchable ? 'switchable' : ''}"
                         style=${this.avatarUrl ? `background-image: url('${this.avatarUrl}')` : ''}
-                        aria-label=${this.avatarSwitchable ? 'Switch account' : 'Account'}
+                        aria-label=${this.avatarSwitchable ? 'Skift konto' : 'Konto'}
                         @pointerdown=${(e) => e.stopPropagation()}
                         @click=${() => this.dispatchEvent(new CustomEvent('avatar-click'))}
                     >
@@ -160,7 +160,7 @@ class SpotifyHeader extends LitElement {
                             type="text"
                             class="search-input"
                             id="search-input"
-                            placeholder="Search..."
+                            placeholder="Søg efter musik, kunstnere, album eller podcasts..."
                             @input=${(e) => this.dispatchEvent(new CustomEvent('search-input', { detail: e.target.value }))}
                             @keydown=${(e) => {
                                 // Drop the on-screen (tablet) keyboard on submit.
@@ -173,8 +173,8 @@ class SpotifyHeader extends LitElement {
                     <button 
                         class="nav-btn" 
                         id="queue-btn" 
-                        aria-label="Now playing and queue"
-                        title="Now playing and queue"
+                        aria-label="Afspiller og kø"
+                        title="Afspiller og kø"
                         style="margin-left: 4px;"
                         @click=${() => this.dispatchEvent(new CustomEvent('queue-click'))}
                     >
@@ -200,10 +200,10 @@ class SpotifyHeader extends LitElement {
                     ` : ''}
                     
                     <div class="dropdown-menu ${this.menuVisible ? 'visible' : ''}" id="dropdown-menu">
-                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-library' }))}>Your Library</div>
-                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-device' }))}>Device Playback</div>
-                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-accounts' }))}>Switch Accounts</div>
-                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-refresh' }))}>Refresh Data</div>
+                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-library' }))}>Dit bibliotek</div>
+                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-device' }))}>Afspilningsenhed</div>
+                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-accounts' }))}>Skift konto</div>
+                        <div class="menu-item" @click=${() => this.dispatchEvent(new CustomEvent('menu-item-click', { detail: 'menu-refresh' }))}>Opdater data</div>
                     </div>
                 </div>
                 `}
