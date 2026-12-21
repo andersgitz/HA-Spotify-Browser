@@ -1495,6 +1495,15 @@ export class SpotifyApi {
         return { items, total: page.total, after: page.cursors?.after || items[items.length - 1]?.id || null };
     }
 
+    /** Podcast show details and episodes from SpotifyPlus. */
+    async getShow(showId) {
+        return resultObject(await this.fetchSpotifyPlus('get_show', { show_id: showId }));
+    }
+
+    async getShowEpisodes(showId, params = {}) {
+        return listPage(await this.fetchSpotifyPlus('get_show_episodes', { show_id: showId, ...params }));
+    }
+
     /** The artist object (get_artist, read-cached), or null. @param {string} artistId */
     async getArtist(artistId) {
         return resultObject(await this.fetchSpotifyPlus('get_artist', { artist_id: artistId }));
