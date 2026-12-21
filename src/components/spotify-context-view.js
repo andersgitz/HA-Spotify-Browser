@@ -346,7 +346,7 @@ export class SpotifyContextView extends LitElement {
 
         const type = this._contextData.type;
 
-        if (type === 'playlist' || type === 'album' || type === 'likedsongs') {
+        if (type === 'playlist' || type === 'album' || type === 'likedsongs' || type === 'show') {
             return html`
                 <spotify-playlist-view
                     .data=${this._contextData}
