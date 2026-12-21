@@ -260,3 +260,9 @@ test('resolveTheme: auto follows Home Assistant and stays dark until told otherw
     assert.equal(resolveTheme('light', false, '?sbtheme=pink'), 'light');
     assert.equal(resolveTheme('dark', false, '?notsbtheme=light'), 'dark');
 });
+
+
+test('home.sort accepts followed_podcasts', () => {
+    const home = parse({ sort: ['recently_played', 'followed_podcasts'] });
+    assert.deepEqual(home.sort, ['recent', 'shows']);
+});
