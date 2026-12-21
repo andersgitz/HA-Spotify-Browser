@@ -906,7 +906,7 @@ class SpotifyBrowserApp extends LitElement {
                     .closable=${!this._inline}
                     @pointerdown=${!this._isDesktop ? this._panelDrag.start : null}
                     .backButtonVisible=${this.router && this.router.history.length > 0}
-                    .searchVisible=${this._currentPageId === 'search' || this._searchVisible}
+                    .searchVisible=${true}
                     .menuVisible=${this._menuVisible}
                     .transparent=${headerScroll.transparent}
                     .scrollAlpha=${headerScroll.scrollAlpha}
