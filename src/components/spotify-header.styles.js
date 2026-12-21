@@ -38,7 +38,7 @@ export const headerStyles = css`
             color: var(--spf-text-main);
             font-size: 15px;
         }
-        .search-container.active .search-input::placeholder { color: #b3b3b3; }
+        .search-container.active .search-input::placeholder { color: var(--spf-text-sub); }
         .header-right { margin-left: auto; }
     }
 
