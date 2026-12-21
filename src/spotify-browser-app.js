@@ -1045,6 +1045,7 @@ class SpotifyBrowserApp extends LitElement {
                     .active=${this._isOpen}
                     @open-now-playing=${() => { this._nowPlayingVisible = true; }}
                     @open-devices=${() => this._openConnectPanel()}
+                    @open-queue=${() => this._queueVisible = true}
                 ></spotify-mini-player>
 
                 ${!this._isDesktop ? html`
