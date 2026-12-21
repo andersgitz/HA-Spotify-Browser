@@ -250,7 +250,7 @@ export const shellStyles = css`
             left: 0 !important;
             border-radius: 0 !important;
             transform: none !important;
-            background: #000;
+            background: var(--spf-bg);
             backdrop-filter: none;
             -webkit-backdrop-filter: none;
         }
@@ -261,7 +261,7 @@ export const shellStyles = css`
             bottom: 92px;
             width: 280px;
             overflow: hidden;
-            background: #121212;
+            background: var(--spf-bg-card);
             border-radius: 10px;
             margin: 0 8px 0 8px;
         }
@@ -279,11 +279,11 @@ export const shellStyles = css`
             margin: 0 !important;
             border-radius: 10px;
             overflow: hidden;
-            background: #121212;
+            background: var(--spf-bg-card);
         }
         .browser-wrapper.desktop-dashboard .page {
             padding-top: 0 !important;
-            background: #121212;
+            background: var(--spf-bg-card);
         }
         .browser-wrapper.desktop-dashboard spotify-sidebar-player {
             top: 63px;
@@ -300,7 +300,7 @@ export const shellStyles = css`
             bottom: 0;
             height: 92px;
             z-index: 100010;
-            background: #000;
+            background: var(--spf-bg);
             border-top: 1px solid #282828;
         }
     }
