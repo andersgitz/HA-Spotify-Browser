@@ -228,6 +228,14 @@ class SpotifyLibrary extends LitElement {
         }
     }
 
+    _openPodcasts() {
+        this.dispatchEvent(new CustomEvent('navigate', {
+            detail: { pageId: 'section:shows' },
+            bubbles: true,
+            composed: true,
+        }));
+    }
+
     _bucketKey(filter) {
         return filter === 'playlist' ? '_playlists' : filter === 'album' ? '_albums' : '_artists';
     }
@@ -430,6 +438,10 @@ class SpotifyLibrary extends LitElement {
                     </button>
                 </div>
 
+                <button class="podcast-shortcut" @click=${this._openPodcasts}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v3a3 3 0 0 0 3 3h1v-6H7a3 3 0 0 0-3 3Zm16 0v3a3 3 0 0 1-3 3h-1v-6h1a3 3 0 0 1 3 3ZM4 12a8 8 0 0 1 16 0"/></svg>
+                    Podcasts, du følger
+                </button>
                 <div class="pills">
                     ${FILTERS.map(f => html`
                         <button class="pill ${this._filter === f.type ? 'active' : ''}"
