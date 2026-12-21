@@ -11,11 +11,11 @@ import { FollowStateController } from './controllers/follow-state-controller.js'
 // search exposes these four content types (no Profiles/Podcasts/Audiobooks),
 // so they map straight to result buckets.
 const FILTERS = [
-    { type: null, label: 'All', key: null },
-    { type: 'track', label: 'Songs', key: 'tracks' },
-    { type: 'playlist', label: 'Playlists', key: 'playlists' },
-    { type: 'artist', label: 'Artists', key: 'artists' },
-    { type: 'album', label: 'Albums', key: 'albums' },
+    { type: null, label: 'Alle', key: null },
+    { type: 'track', label: 'Sange', key: 'tracks' },
+    { type: 'playlist', label: 'Playlister', key: 'playlists' },
+    { type: 'artist', label: 'Kunstnere', key: 'artists' },
+    { type: 'album', label: 'Album', key: 'albums' },
 ];
 
 const TYPE_LABEL = { track: 'Song', playlist: 'Playlist', artist: 'Artist', album: 'Album' };
@@ -244,13 +244,13 @@ class SpotifySearch extends LitElement {
                     <div class="m-top">
                         <div class="m-bar">
                             ${searchIcon(20)}
-                            <input id="page-search-input" type="text" placeholder="What do you want to listen to?" @input=${this._onInput}>
+                            <input id="page-search-input" type="text" placeholder="Hvad vil du høre?" @input=${this._onInput}>
                             ${this._query ? html`
                                 <button class="m-clear" @click=${this._clearQuery} aria-label="Clear">
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
                                 </button>` : ''}
                         </div>
-                        <button class="m-cancel" @click=${this._cancel}>Cancel</button>
+                        <button class="m-cancel" @click=${this._cancel}>Annuller</button>
                     </div>
                 ` : ''}
 
@@ -286,9 +286,9 @@ class SpotifySearch extends LitElement {
         const mixed = this._mixedItems(top);
         if (!top && mixed.length === 0) return renderEmptyState('No results found.');
         return html`
-            ${top ? html`<div class="section-h">Top result</div>${this._renderTopResult(top)}` : ''}
+            ${top ? html`<div class="section-h">Bedste resultat</div>${this._renderTopResult(top)}` : ''}
             ${mixed.length ? html`
-                <div class="section-h">Results</div>
+                <div class="section-h">Resultater</div>
                 ${mixed.map(({ item, type }) => this._renderRow(item, type))}
             ` : ''}
         `;
@@ -305,7 +305,7 @@ class SpotifySearch extends LitElement {
                         ${artist.name}
                         <svg class="verified" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 2.4 3.3-.5.6 3.3L21 11l-2.4 2.4.5 3.3-3.3.6L12 21l-2.4-2.4-3.3.5-.6-3.3L3 11l2.4-2.4-.5-3.3 3.3-.6L12 2z"/><path d="M10.6 14.6L7.8 11.8l1.2-1.2 1.6 1.6 4-4 1.2 1.2-5.2 5.2z" style="fill: var(--spf-on-brand)"/></svg>
                     </div>
-                    <div class="top-sub">Artist</div>
+                    <div class="top-sub">Kunstner</div>
                 </div>
                 ${following !== null ? html`
                     <button class="follow-btn" @click=${(e) => this._toggleFollow(e, artist)}>
