@@ -61,7 +61,7 @@ test('legacy made_for_you items come after explicit pinned.items', () => {
 });
 
 test('default sort has no made_for_you section', () => {
-    assert.deepEqual(parse({}).sort, ['pinned', 'recent', 'favorites', 'artists', 'albums']);
+    assert.deepEqual(parse({}).sort, ['pinned', 'recent', 'favorites', 'artists', 'albums', 'shows']);
 });
 
 test('sort token made_for_you is dropped, keeping the rest of the order', () => {
@@ -163,7 +163,7 @@ const DEFAULTS_SNAPSHOT = {
             margin_top: '24px', margin_bottom: '24px', margin_left: '24px', margin_right: '24px',
         },
     },
-    home: { sort: ['pinned', 'recent', 'favorites', 'artists', 'albums'], pinned: { enabled: false, scope: 'shared', items: [] } },
+    home: { sort: ['pinned', 'recent', 'favorites', 'artists', 'albums', 'shows'], pinned: { enabled: false, scope: 'shared', items: [] } },
     devices: { default: null, icons: [], volume: { fallback: 25, rules: [], rate_control: true, optimistic: true, step: 2 } },
     queue: { open_on_desktop: false, miniplayer: { enabled: true, shuffle: true, previous: true, next: true, like: true, volume: true, device: true } },
     sonos: { enabled: false, launch_mode: 'local', prefer_sonos: false, debug: false, device_map: [] },
@@ -259,4 +259,10 @@ test('resolveTheme: auto follows Home Assistant and stays dark until told otherw
     assert.equal(resolveTheme('dark', false, '?sbtheme=AUTO&x=1'), 'light');
     assert.equal(resolveTheme('light', false, '?sbtheme=pink'), 'light');
     assert.equal(resolveTheme('dark', false, '?notsbtheme=light'), 'dark');
+});
+
+
+test('home.sort accepts followed_podcasts', () => {
+    const home = parse({ sort: ['recently_played', 'followed_podcasts'] });
+    assert.deepEqual(home.sort, ['recent', 'shows']);
 });

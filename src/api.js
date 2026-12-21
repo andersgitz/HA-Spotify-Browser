@@ -1459,6 +1459,16 @@ export class SpotifyApi {
     }
 
     /**
+     * Followed podcasts (get_show_favorites): Spotify's { added_at, show } wrappers.
+     * @param {object} [params]
+     * @returns {Promise<ListPage|null>}
+     */
+    async getSavedShows(params = {}) {
+        const page = listPage(await this.fetchSpotifyPlus('get_show_favorites', { exclude_audiobooks: true, ...params }));
+        return page && { items: page.items.map(i => i?.show).filter(Boolean), total: page.total };
+    }
+
+    /**
      * Saved tracks (get_track_favorites): Spotify's { added_at, track }
      * wrappers, kept as they are (Liked Songs renders them as playlist items).
      * @param {object} [params]  limit, offset, sort_result, ...
@@ -1483,6 +1493,15 @@ export class SpotifyApi {
         if (!Array.isArray(page?.items)) return null;
         const items = page.items;
         return { items, total: page.total, after: page.cursors?.after || items[items.length - 1]?.id || null };
+    }
+
+    /** Podcast show details and episodes from SpotifyPlus. */
+    async getShow(showId) {
+        return resultObject(await this.fetchSpotifyPlus('get_show', { show_id: showId }));
+    }
+
+    async getShowEpisodes(showId, params = {}) {
+        return listPage(await this.fetchSpotifyPlus('get_show_episodes', { show_id: showId, ...params }));
     }
 
     /** The artist object (get_artist, read-cached), or null. @param {string} artistId */

@@ -608,9 +608,25 @@ export async function loadMore(ctx) {
     }
 }
 
+async function show(ctx) {
+    const details = await ctx.api.getShow(ctx.id);
+    if (!details) return;
+    const page = await ctx.api.getShowEpisodes(ctx.id, { limit: 50, offset: 0 });
+    if (!page) return;
+    ctx.commit({
+        ...details,
+        type: 'show',
+        isLoading: false,
+        tracks: { items: page.items.map(ep => ({ ...ep, type: 'episode', _fallbackType: 'episode' })), total: page.total },
+        hasMore: false,
+        total: page.total || page.items.length,
+    });
+}
+
 /** One loader per page type the context view hosts. */
 export const pageLoaders = {
     playlist,
+    show,
     album,
     artist,
     'artist-discography': artistDiscography,
