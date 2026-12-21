@@ -310,10 +310,10 @@ export class SpotifyMiniPlayer extends LitElement {
                     </div>
                     <div class="desktop-controls">
                         <div class="desktop-buttons">
-                            <button aria-label="Bland" @click=${() => this.playerController?.toggleShuffle?.()}>${shuffleIcon}</button>
-                            <button aria-label="Forrige" @click=${() => this.playerController?.skipPrev?.()}>${previousIcon}</button>
+                            <button aria-label="Bland" @click=${() => this.playerController?.toggleShuffle?.()}>${shuffleIcon(true)}</button>
+                            <button aria-label="Forrige" @click=${() => this.playerController?.skipPrev?.()}>${previousIcon(true)}</button>
                             <button class="main-play" aria-label="${state.isPlaying ? 'Pause' : 'Afspil'}" @click=${this._onPlayPause}>${playPauseIcon(state.isPlaying, true)}</button>
-                            <button aria-label="Næste" @click=${() => this.playerController?.skipNext?.()}>${nextIcon}</button>
+                            <button aria-label="Næste" @click=${() => this.playerController?.skipNext?.()}>${nextIcon(true)}</button>
                         </div>
                         <div class="desktop-progress"><span id="desktop-player-elapsed">${fmt(progress.position)}</span><div class="desktop-progress-track"><div id="desktop-player-progress-fill" class="desktop-progress-fill" style="width:${percent}%"></div></div><span id="desktop-player-total">${fmt(progress.duration)}</span></div>
                     </div>
