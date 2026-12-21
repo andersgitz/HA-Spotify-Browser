@@ -1459,6 +1459,16 @@ export class SpotifyApi {
     }
 
     /**
+     * Followed podcasts (get_show_favorites): Spotify's { added_at, show } wrappers.
+     * @param {object} [params]
+     * @returns {Promise<ListPage|null>}
+     */
+    async getSavedShows(params = {}) {
+        const page = listPage(await this.fetchSpotifyPlus('get_show_favorites', { exclude_audiobooks: true, ...params }));
+        return page && { items: page.items.map(i => i?.show).filter(Boolean), total: page.total };
+    }
+
+    /**
      * Saved tracks (get_track_favorites): Spotify's { added_at, track }
      * wrappers, kept as they are (Liked Songs renders them as playlist items).
      * @param {object} [params]  limit, offset, sort_result, ...
