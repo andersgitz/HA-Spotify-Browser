@@ -387,12 +387,12 @@ class SpotifyHome extends LitElement {
         const playingId = this._getPlayingTrackId();
 
         const sections = {
-            'pinned': this.renderPinnedSection('Pinned', 'pinned', sd['pinned'], playingId),
-            'recent': this._carouselSection('Recently Played', 'recent', sd['recent']),
-            'favorites': this._carouselSection('Your Favorite Playlists', 'favorites', sd['favorites']),
-            'artists': this._carouselSection('Followed Artists', 'artists', sd['artists']),
-            'albums': this._carouselSection('Your Favorite Albums', 'albums', sd['albums']),
-            'shows': this._carouselSection('Followed Podcasts', 'shows', sd['shows']),
+            'pinned': this.renderPinnedSection('Fastgjort', 'pinned', sd['pinned'], playingId),
+            'recent': this._carouselSection('Afspillet for nylig', 'recent', sd['recent']),
+            'favorites': this._carouselSection('Dine favoritplaylister', 'favorites', sd['favorites']),
+            'artists': this._carouselSection('Kunstnere, du følger', 'artists', sd['artists']),
+            'albums': this._carouselSection('Dine favoritalbum', 'albums', sd['albums']),
+            'shows': this._carouselSection('Podcasts, du følger', 'shows', sd['shows']),
         };
 
         return html`<div class="scroll-content"
@@ -439,7 +439,7 @@ class SpotifyHome extends LitElement {
                 if (!sd['recent']) { // Loading
                     recentContent = Array(6).fill(0).map(() => recentPillSkeleton());
                 } else if (sd['recent'].length === 0) { // Empty
-                    recentContent = 'No recent items.';
+                    recentContent = 'Ingen nyligt afspillede elementer.';
                 } else { // Data
                     recentContent = sd['recent'].map(item => this._recentPillTemplate(item, playingId, this._isContextPlaying(item.uri)));
                 }
@@ -450,15 +450,15 @@ class SpotifyHome extends LitElement {
                     </div>
                 `;
             } else if (key === 'pinned') {
-                return this.renderPinnedSection('Pinned', 'pinned', sd['pinned'], playingId, true);
+                return this.renderPinnedSection('Fastgjort', 'pinned', sd['pinned'], playingId, true);
             } else if (key === 'favorites') {
-                return this._carouselSection('Your Playlists', 'favorites', sd['favorites']);
+                return this._carouselSection('Dine playlister', 'favorites', sd['favorites']);
             } else if (key === 'artists') {
-                return this._carouselSection('Your Artists', 'artists', sd['artists']);
+                return this._carouselSection('Dine kunstnere', 'artists', sd['artists']);
             } else if (key === 'albums') {
-                return this._carouselSection('Your Albums', 'albums', sd['albums']);
+                return this._carouselSection('Dine album', 'albums', sd['albums']);
             } else if (key === 'shows') {
-                return this._carouselSection('Followed Podcasts', 'shows', sd['shows']);
+                return this._carouselSection('Podcasts, du følger', 'shows', sd['shows']);
             }
             return '';
         };
