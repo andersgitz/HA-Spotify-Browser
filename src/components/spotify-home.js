@@ -21,7 +21,7 @@ function recentPillSkeleton() {
 const cardSubtitle = (item, type) => itemSubtitle(item, type, SUBTITLE_STYLE.card);
 
 /** Item type of each library section (round skeletons while artists load). */
-const SECTION_TYPE = { recent: 'album', favorites: 'playlist', artists: 'artist', albums: 'album' };
+const SECTION_TYPE = { recent: 'album', favorites: 'playlist', artists: 'artist', albums: 'album', shows: 'show' };
 
 class SpotifyHome extends LitElement {
     static get properties() {
@@ -43,9 +43,9 @@ class SpotifyHome extends LitElement {
 
     constructor() {
         super();
-        this._offsets = { favorites: 0, artists: 0, albums: 0, recent: 0 };
-        this._totals = { favorites: null, artists: null, albums: null, recent: null };
-        this._fetching = { favorites: false, artists: false, albums: false, recent: false };
+        this._offsets = { favorites: 0, artists: 0, albums: 0, shows: 0, recent: 0 };
+        this._totals = { favorites: null, artists: null, albums: null, shows: null, recent: null };
+        this._fetching = { favorites: false, artists: false, albums: false, shows: false, recent: false };
         this._sectionData = {}; // Stores { sectionKey: [items] }
         this._expandedSections = new Set(); // Section ids toggled from carousel to grid
         this._hasLoaded = false;
@@ -392,6 +392,7 @@ class SpotifyHome extends LitElement {
             'favorites': this._carouselSection('Your Favorite Playlists', 'favorites', sd['favorites']),
             'artists': this._carouselSection('Followed Artists', 'artists', sd['artists']),
             'albums': this._carouselSection('Your Favorite Albums', 'albums', sd['albums']),
+            'shows': this._carouselSection('Followed Podcasts', 'shows', sd['shows']),
         };
 
         return html`<div class="scroll-content"
@@ -406,7 +407,7 @@ class SpotifyHome extends LitElement {
     _getSectionOrder() {
         // Parser emits home.sort pre-mapped to internal section ids.
         return this.config.home?.sort ||
-            ['pinned', 'recent', 'favorites', 'artists', 'albums'];
+            ['pinned', 'recent', 'favorites', 'artists', 'albums', 'shows'];
     }
 
     _getPlayingTrackId() {
@@ -456,6 +457,8 @@ class SpotifyHome extends LitElement {
                 return this._carouselSection('Your Artists', 'artists', sd['artists']);
             } else if (key === 'albums') {
                 return this._carouselSection('Your Albums', 'albums', sd['albums']);
+            } else if (key === 'shows') {
+                return this._carouselSection('Followed Podcasts', 'shows', sd['shows']);
             }
             return '';
         };
@@ -476,7 +479,7 @@ class SpotifyHome extends LitElement {
         this._hasLoaded = true;
         this._lastRefreshAt = Date.now();
 
-        this._offsets = { favorites: 0, artists: 0, albums: 0, recent: 0 };
+        this._offsets = { favorites: 0, artists: 0, albums: 0, shows: 0, recent: 0 };
 
         // Checks if pinned entity is configured and available
         const hasPinned = this.pinned && this.pinned.checkAvailability();
@@ -591,6 +594,10 @@ class SpotifyHome extends LitElement {
             else if (sectionKey === 'albums') {
                 data = await this.api.getSavedAlbums({ limit, offset });
                 type = 'album';
+            }
+            else if (sectionKey === 'shows') {
+                data = await this.api.getSavedShows({ limit, offset, sort_result: true });
+                type = 'show';
             }
 
             // data: a page ({ items, total }) or null (failed / nothing read).
