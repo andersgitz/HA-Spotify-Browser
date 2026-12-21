@@ -45,27 +45,27 @@ export class SpotifyMiniPlayer extends LitElement {
                     height: 100%; width: 100%; display: grid;
                     grid-template-columns: minmax(180px, 1fr) minmax(360px, 1.4fr) minmax(180px, 1fr);
                     align-items: center; gap: 20px; padding: 0 18px; box-sizing: border-box;
-                    color: var(--spf-text-main); background: #000;
+                    color: var(--spf-text-main); background: var(--spf-bg);
                 }
                 .desktop-track { display:flex; align-items:center; gap:12px; min-width:0; }
-                .desktop-art { width:56px; height:56px; flex-shrink:0; border-radius:4px; background:#282828 center/cover no-repeat; }
+                .desktop-art { width:56px; height:56px; flex-shrink:0; border-radius:4px; background:var(--spf-bg-card-hover) center/cover no-repeat; }
                 .desktop-meta { min-width:0; display:flex; flex-direction:column; gap:5px; }
                 .desktop-title,.desktop-artist { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
                 .desktop-title { font-size:14px; font-weight:700; }
-                .desktop-artist { font-size:12px; color:#b3b3b3; }
+                .desktop-artist { font-size:12px; color:var(--spf-text-sub); }
                 .desktop-controls { display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0; }
                 .desktop-buttons { display:flex; align-items:center; justify-content:center; gap:22px; }
-                .desktop-buttons button,.desktop-extra button { background:none; border:0; color:#b3b3b3; cursor:pointer; padding:5px; display:flex; align-items:center; justify-content:center; }
-                .desktop-buttons button:hover,.desktop-extra button:hover { color:#fff; }
+                .desktop-buttons button,.desktop-extra button { background:none; border:0; color:var(--spf-text-sub); cursor:pointer; padding:5px; display:flex; align-items:center; justify-content:center; }
+                .desktop-buttons button:hover,.desktop-extra button:hover { color:var(--spf-text-main); }
                 .desktop-buttons svg,.desktop-extra svg { width:18px; height:18px; fill:currentColor; }
-                .desktop-buttons .main-play { width:38px; height:38px; border-radius:50%; background:#fff; color:#000; }
+                .desktop-buttons .main-play { width:38px; height:38px; border-radius:50%; background:var(--spf-text-main); color:var(--spf-bg); }
                 .desktop-buttons .main-play svg { width:22px; height:22px; }
-                .desktop-progress { width:100%; display:flex; align-items:center; gap:8px; color:#b3b3b3; font-size:11px; }
-                .desktop-progress-track { flex:1; height:4px; background:#4d4d4d; border-radius:4px; overflow:hidden; }
-                .desktop-progress-fill { height:100%; background:#fff; width:0%; }
+                .desktop-progress { width:100%; display:flex; align-items:center; gap:8px; color:var(--spf-text-sub); font-size:11px; }
+                .desktop-progress-track { flex:1; height:4px; background:var(--spf-border); border-radius:4px; overflow:hidden; }
+                .desktop-progress-fill { height:100%; background:var(--spf-text-main); width:0%; }
                 .desktop-extra { display:flex; align-items:center; justify-content:flex-end; gap:12px; }
-                .desktop-extra .volume { width:100px; height:4px; accent-color:#fff; }
-                .desktop-empty { color:#b3b3b3; font-size:13px; }
+                .desktop-extra .volume { width:100px; height:4px; accent-color:var(--spf-text-main); }
+                .desktop-empty { color:var(--spf-text-sub); font-size:13px; }
             }
 
             @media (max-width: 768px) {
