@@ -1,7 +1,7 @@
 import { LitElement, html, css } from "../../lit.js";
 import { fireHaptic, playbackProgress, pickImage } from '../../utils.js';
 import { PlayerStateController } from '../controllers/player-state-controller.js';
-import { castIcon, speakerOutlineIcon, playPauseIcon } from '../common/icons.js';
+import { castIcon, speakerOutlineIcon, playPauseIcon, previousIcon, nextIcon, shuffleIcon } from '../common/icons.js';
 
 /**
  * Mobile mini-player bar: album art, "title • artist", the active device line,
@@ -38,6 +38,35 @@ export class SpotifyMiniPlayer extends LitElement {
             :host { display: contents; }
 
             button { font-family: inherit; }
+
+
+            @media (min-width: 769px) {
+                .desktop-player {
+                    height: 100%; width: 100%; display: grid;
+                    grid-template-columns: minmax(180px, 1fr) minmax(360px, 1.4fr) minmax(180px, 1fr);
+                    align-items: center; gap: 20px; padding: 0 18px; box-sizing: border-box;
+                    color: var(--spf-text-main); background: #000;
+                }
+                .desktop-track { display:flex; align-items:center; gap:12px; min-width:0; }
+                .desktop-art { width:56px; height:56px; flex-shrink:0; border-radius:4px; background:#282828 center/cover no-repeat; }
+                .desktop-meta { min-width:0; display:flex; flex-direction:column; gap:5px; }
+                .desktop-title,.desktop-artist { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+                .desktop-title { font-size:14px; font-weight:700; }
+                .desktop-artist { font-size:12px; color:#b3b3b3; }
+                .desktop-controls { display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0; }
+                .desktop-buttons { display:flex; align-items:center; justify-content:center; gap:22px; }
+                .desktop-buttons button,.desktop-extra button { background:none; border:0; color:#b3b3b3; cursor:pointer; padding:5px; display:flex; align-items:center; justify-content:center; }
+                .desktop-buttons button:hover,.desktop-extra button:hover { color:#fff; }
+                .desktop-buttons svg,.desktop-extra svg { width:18px; height:18px; fill:currentColor; }
+                .desktop-buttons .main-play { width:38px; height:38px; border-radius:50%; background:#fff; color:#000; }
+                .desktop-buttons .main-play svg { width:22px; height:22px; }
+                .desktop-progress { width:100%; display:flex; align-items:center; gap:8px; color:#b3b3b3; font-size:11px; }
+                .desktop-progress-track { flex:1; height:4px; background:#4d4d4d; border-radius:4px; overflow:hidden; }
+                .desktop-progress-fill { height:100%; background:#fff; width:0%; }
+                .desktop-extra { display:flex; align-items:center; justify-content:flex-end; gap:12px; }
+                .desktop-extra .volume { width:100px; height:4px; accent-color:#fff; }
+                .desktop-empty { color:#b3b3b3; font-size:13px; }
+            }
 
             @media (max-width: 768px) {
                 .mobile-mini-player {
@@ -248,12 +277,46 @@ export class SpotifyMiniPlayer extends LitElement {
     render() {
         const state = this._player.state;
         const track = state?.track;
-        if (!this.active || !track) return html``;
+        if (!this.active) return html``;
+        if (!track && window.matchMedia('(min-width: 769px)').matches) {
+            return html`<div class="desktop-player"><div class="desktop-empty">Intet afspilles lige nu</div></div>`;
+        }
+        if (!track) return html``;
 
         // Deliberately the full-size cover although the slot is small: the
         // full-screen now-playing view shows this same image, and having it
         // loaded here is what lets that view slide up with its art in place.
         const art = pickImage(track.album?.images);
+
+        if (window.matchMedia('(min-width: 769px)').matches) {
+            const stateObj = this.playerController?.playbackStateObj?.() || this.playerController?.hass?.states?.[this.config?.entity];
+            const progress = playbackProgress(stateObj, track);
+            const percent = progress.duration ? Math.min(100, (progress.position / progress.duration) * 100) : 0;
+            const fmt = (n) => { const v = Math.max(0, Math.floor(n || 0)); return `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; };
+            return html`
+                <div class="desktop-player">
+                    <div class="desktop-track">
+                        <div class="desktop-art" style="${art ? `background-image:url('${art}')` : ''}"></div>
+                        <div class="desktop-meta">
+                            <div class="desktop-title">${track.name || 'Ukendt nummer'}</div>
+                            <div class="desktop-artist">${track.artists?.map(a => a.name).join(', ') || ''}</div>
+                        </div>
+                    </div>
+                    <div class="desktop-controls">
+                        <div class="desktop-buttons">
+                            <button aria-label="Bland" @click=${() => this.playerController?.toggleShuffle?.()}>${shuffleIcon}</button>
+                            <button aria-label="Forrige" @click=${() => this.playerController?.skipPrev?.()}>${previousIcon}</button>
+                            <button class="main-play" aria-label="${state.isPlaying ? 'Pause' : 'Afspil'}" @click=${this._onPlayPause}>${playPauseIcon(state.isPlaying, true)}</button>
+                            <button aria-label="Næste" @click=${() => this.playerController?.skipNext?.()}>${nextIcon}</button>
+                        </div>
+                        <div class="desktop-progress"><span>${fmt(progress.position)}</span><div class="desktop-progress-track"><div class="desktop-progress-fill" style="width:${percent}%"></div></div><span>${fmt(progress.duration)}</span></div>
+                    </div>
+                    <div class="desktop-extra">
+                        <button aria-label="Afspilningskø" @click=${() => this._emit('open-queue')}>${castIcon}</button>
+                        <button aria-label="Afspilningsenhed" @click=${this._onDeviceClick}>${speakerOutlineIcon}</button>
+                    </div>
+                </div>`;
+        }
 
         return html`
             <div class="mobile-mini-player" @click=${this._onBarClick}>
