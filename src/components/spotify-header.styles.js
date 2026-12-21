@@ -22,20 +22,20 @@ export const headerStyles = css`
             width: min(42vw, 560px);
             height: 48px;
             border-radius: 28px;
-            background: #242424;
+            background: var(--spf-bg-card-hover);
             padding: 0 12px;
         }
-        .search-container.active:hover { background: #2a2a2a; }
+        .search-container.active:hover { background: var(--spf-hover); }
         .search-container.active .search-icon-btn {
             width: 36px;
             height: 44px;
-            color: #b3b3b3;
+            color: var(--spf-text-sub);
         }
         .search-container.active .search-input {
             opacity: 1;
             width: 100%;
             line-height: 44px;
-            color: #fff;
+            color: var(--spf-text-main);
             font-size: 15px;
         }
         .search-container.active .search-input::placeholder { color: #b3b3b3; }
