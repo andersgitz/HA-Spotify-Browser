@@ -179,6 +179,7 @@ const SORT_TOKENS = {
     favourite_playlists: 'favorites',
     followed_artists: 'artists',
     favourite_albums: 'albums',
+    followed_podcasts: 'shows',
 };
 const SECTION_IDS = Object.values(SORT_TOKENS);
 
@@ -392,7 +393,7 @@ const SCHEMA = {
 
     home: {
         defaults: {
-            sort: ['pinned', 'recent', 'favorites', 'artists', 'albums'],
+            sort: ['pinned', 'recent', 'favorites', 'artists', 'albums', 'shows'],
             made_for_you: [],
         },
         fields: {
