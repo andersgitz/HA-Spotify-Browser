@@ -239,6 +239,72 @@ export const shellStyles = css`
         transition: none;
     }
 
+
+    /* Spotify-style desktop three-column shell */
+    @media (min-width: 769px) {
+        .browser-wrapper.desktop-dashboard {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            top: 0 !important;
+            left: 0 !important;
+            border-radius: 0 !important;
+            transform: none !important;
+            background: #000;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+        .browser-wrapper.desktop-dashboard .desktop-library {
+            position: absolute;
+            left: 0;
+            top: 63px;
+            bottom: 92px;
+            width: 280px;
+            overflow: hidden;
+            background: #121212;
+            border-radius: 10px;
+            margin: 0 8px 0 8px;
+        }
+        .browser-wrapper.desktop-dashboard .desktop-library spotify-library {
+            display: block;
+            height: 100%;
+            overflow: hidden;
+        }
+        .browser-wrapper.desktop-dashboard .page-container {
+            position: absolute;
+            top: 63px;
+            left: 296px;
+            right: 358px;
+            bottom: 92px;
+            margin: 0 !important;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #121212;
+        }
+        .browser-wrapper.desktop-dashboard .page {
+            padding-top: 0 !important;
+            background: #121212;
+        }
+        .browser-wrapper.desktop-dashboard spotify-sidebar-player {
+            top: 63px;
+            right: 8px;
+            bottom: 92px;
+            height: auto;
+            width: 350px;
+        }
+        .browser-wrapper.desktop-dashboard spotify-mini-player {
+            position: absolute;
+            display: block;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 92px;
+            z-index: 100010;
+            background: #000;
+            border-top: 1px solid #282828;
+        }
+    }
+
     /* --- Page & Transitions --- */
 
     .page-container { position: relative; flex: 1; overflow: hidden; background: var(--spf-bg); box-sizing: border-box; }
