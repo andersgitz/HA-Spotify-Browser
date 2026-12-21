@@ -29,6 +29,18 @@ export const libraryStyles = css`
     }
     @media (hover: hover) { .l-icon-btn:hover { color: var(--spf-text-sub); } }
 
+
+    .podcast-shortcut {
+        display: flex; align-items: center; gap: 12px;
+        width: calc(100% - 24px); margin: 12px 12px 8px;
+        padding: 12px 14px; border: 0; border-radius: 8px;
+        background: var(--spf-bg-card-hover); color: var(--spf-text-main);
+        font: inherit; font-size: 13px; font-weight: 700;
+        text-align: left; cursor: pointer;
+    }
+    .podcast-shortcut svg { flex: 0 0 auto; color: var(--spf-text-sub); }
+    .podcast-shortcut:hover { background: var(--spf-hover); }
+
     .body { padding-bottom: 120px; }
 
     /* ---- Rows (renderListRow) ---- */
@@ -68,7 +80,7 @@ export const libraryStyles = css`
 
     /* ================= DESKTOP ================= */
     @media (min-width: 769px) {
-        .l-top { display: none; }
+        .l-top { display: flex; padding-top: 12px; }
         .pill-create { display: inline-flex; }
         /* Constrain the single-column list to a comfortable centered width so the
            rows don't stretch the full width of the modal with empty space. */

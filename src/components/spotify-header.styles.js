@@ -11,6 +11,37 @@ export const headerStyles = css`
         .header-left, .header-right { gap: 8px !important; }
     }
 
+
+    @media (min-width: 769px) {
+        .header { background: var(--spf-bg) !important; padding-left: 24px; padding-right: 24px; }
+        .search-container.active {
+            position: absolute;
+            left: 50%;
+            top: 8px;
+            transform: translateX(-50%);
+            width: min(42vw, 560px);
+            height: 48px;
+            border-radius: 28px;
+            background: var(--spf-bg-card-hover);
+            padding: 0 12px;
+        }
+        .search-container.active:hover { background: var(--spf-hover); }
+        .search-container.active .search-icon-btn {
+            width: 36px;
+            height: 44px;
+            color: var(--spf-text-sub);
+        }
+        .search-container.active .search-input {
+            opacity: 1;
+            width: 100%;
+            line-height: 44px;
+            color: var(--spf-text-main);
+            font-size: 15px;
+        }
+        .search-container.active .search-input::placeholder { color: var(--spf-text-sub); }
+        .header-right { margin-left: auto; }
+    }
+
     /* --- Dropdown Menu --- */
     .dropdown-menu {
         position: absolute; top: calc(60px + var(--spf-safe-top)); right: 60px;

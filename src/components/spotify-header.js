@@ -152,7 +152,7 @@ class SpotifyHeader extends LitElement {
                         <button
                             class="search-icon-btn"
                             id="search-toggle"
-                            @click=${() => this.dispatchEvent(new CustomEvent('search-toggle-click'))}
+                            @click=${() => this.shadowRoot.getElementById('search-input')?.focus()}
                         >
                             ${searchIcon(20)}
                         </button>
